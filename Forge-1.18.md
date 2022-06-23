@@ -54,7 +54,7 @@ public class MyBlock extends Block {
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MyBlockEntity e) {
-            // assume MyBlockEntity implements MenuProvider
+            // we assume MyBlockEntity implements MenuProvider
             MuiForgeApi.openMenu(e, pos);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
@@ -63,7 +63,7 @@ public class MyBlock extends Block {
 ```
 
 Client side:  
-Do not use `MenuScreens.register`, and subscribe `OpenMenuEvent` on your mod event bus. See [javadoc](https://github.com/BloCamLimb/ModernUI/blob/1.18/forge/src/main/java/icyllis/modernui/forge/OpenMenuEvent.java) for details.
+Do not use `MenuScreens.register`, instead, subscribe `OpenMenuEvent` on your mod event bus. See [javadoc](https://github.com/BloCamLimb/ModernUI/blob/1.18/forge/src/main/java/icyllis/modernui/forge/OpenMenuEvent.java) for details.
 This opens a Menu on client side, and a Fragment as your UI lifecycle owner.
 
 Example:
@@ -74,7 +74,14 @@ public class Registration {
     @SubscribeEvent
     static void onMenuOpen(@Nonnull OpenMenuEvent event) {
         if (event.getMenu().getType() == MyRegistry.MY_MENU.get()) {
-            event.set(new MyFragment());
+            // create main fragment
+            var fragment = new MyFragment();
+            // pass arguments (optional)
+            var args = new DataSet();
+            args.putInt("token", event.getMenu().containerId);
+            fragment.setArguments(args);
+            // finish the event with a result
+            event.set(fragment);
         }
     }
 }
@@ -85,6 +92,7 @@ See Android developer guide and [javadoc](https://github.com/BloCamLimb/ModernUI
 
 Example:
 ```
+public class MyFragment extends Fragment {
     @Nullable
     @Override
     public View onCreateView(@Nullable ViewGroup container, @Nullable DataSet savedInstanceState) {
@@ -110,6 +118,7 @@ Example:
         }
         return base;
     }
+}
 ```
 Example: https://github.com/SonarSonic/Flux-Networks/blob/1.18/src/main/java/sonar/fluxnetworks/client/mui/FluxDeviceUI.java
 
