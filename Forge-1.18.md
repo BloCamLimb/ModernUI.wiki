@@ -3,7 +3,9 @@ The Minecraft Forge extension is released simultaneously with Modern UI core. Th
 # Interaction Models
 Interaction models can be broadly divided into two categories, local and client/server.
 ## Local
+The local model means that the UI is initiated on the client without notifying the server. Such a model can be used for game settings, main menu.
 ## Client/server
+The client/server model means that the UI is initiated on the server, and then notifies the client. Such a model involves the communication between client and server, a container menu is used as the communication medium. It can be used for server management, container items interaction, crafting items.
 
 # Create a Menu Screen
 
