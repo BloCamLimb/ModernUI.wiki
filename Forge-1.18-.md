@@ -1,3 +1,10 @@
+The Minecraft Forge extension is released simultaneously with Modern UI core. The extension adds the compatibility layer and the extension layer to coordinate Modern UI with Minecraft. This chapter introduces ways to use the extended API for Minecraft mod development.
+
+# Interaction Models
+Interaction models can be broadly divided into two categories, local and client/server.
+## Local
+## Client/server
+
 # Create a Menu Screen
 
 ## Register your MenuType
