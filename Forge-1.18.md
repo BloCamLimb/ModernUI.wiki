@@ -80,7 +80,7 @@ public class Registration {
 }
 ```
 
-## Main Fragment
+# Main Fragment
 See Android developer guide and [javadoc](https://github.com/BloCamLimb/ModernUI/blob/1.18/core/src/main/java/icyllis/modernui/fragment/Fragment.java) for details.
 
 Example:
@@ -113,6 +113,6 @@ Example:
 ```
 Example: https://github.com/SonarSonic/Flux-Networks/blob/1.18/src/main/java/sonar/fluxnetworks/client/mui/FluxDeviceUI.java
 
-## Networking
+# Networking
 Modern UI provides a faster network handler than Forge, used for communication between client and server.
-An example can be found `icyllis.modernui.forge.Registration.setupCommon`. Read [javadoc](https://github.com/BloCamLimb/ModernUI/blob/1.18/forge/src/main/java/icyllis/modernui/forge/NetworkHandler.java) for details.
+An example can be found in `icyllis.modernui.forge.Registration.setupCommon`. Read [javadoc](https://github.com/BloCamLimb/ModernUI/blob/1.18/forge/src/main/java/icyllis/modernui/forge/NetworkHandler.java) for details.
