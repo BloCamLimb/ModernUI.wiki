@@ -46,9 +46,11 @@ public class MyRegistry {
 ## Open your Menu
 Server side (initiator):  
 Replace your `NetworkHooks.openGui` with `MuiForgeApi.openMenu`. See javadoc for details.
+This opens a Menu on server side.
 
 Client side:  
 Do not use `MenuScreens.register`, and subscribe `OpenMenuEvent` on your mod event bus. See javadoc for details.
+This opens a Menu on client side, and a Fragment as your UI lifecycle owner.
 
 Example:
 ```
@@ -65,7 +67,7 @@ public class Registration {
 ```
 
 ## Main Fragment
-See javadoc for details.
+See Android developer guide and Modern UI javadoc for details.
 
 Example:
 ```
