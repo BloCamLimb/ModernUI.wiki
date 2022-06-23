@@ -48,6 +48,20 @@ Server side (initiator):
 Replace your `NetworkHooks.openGui` with `MuiForgeApi.openMenu`. See javadoc for details.
 This opens a Menu on server side.
 
+Example:
+```
+public class MyBlock extends Block {
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof MyBlockEntity e) {
+            // assume MyBlockEntity implements MenuProvider
+            MuiForgeApi.openMenu(e, pos);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+}
+```
+
 Client side:  
 Do not use `MenuScreens.register`, and subscribe `OpenMenuEvent` on your mod event bus. See javadoc for details.
 This opens a Menu on client side, and a Fragment as your UI lifecycle owner.
