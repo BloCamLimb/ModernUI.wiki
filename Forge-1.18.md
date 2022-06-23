@@ -12,37 +12,51 @@ The UI thread is used for handling UI events and recording drawing contents for 
 In the UI component of Modern UI, you cannot use any rendering methods provided by Minecraft, such as `Screen.fill`, `Screen.blit`, `Font.draw` or `ItemRenderer.renderAndDecorateItem`. You can only use Modern UI's own rendering engine, `Canvas`. To post a task to main thread, use `Minecraft.getInstance().tell` or `execute`, to post a task to UI thread, use `MuiForgeApi.postToUiThread`.
 
 # Interaction Models
-Interaction models can be broadly divided into two categories, local and client/server.
+Interaction models can be broadly divided into two categories, local and client/server. In most cases, you should use the latter.
 ## Local
 The local model means that the UI is initiated on the client without notifying the server. Such a model can be used for game settings, main menu.
 ## Client/server
 The client/server model means that the UI is initiated on the server, and then notifies the client. Such a model involves the communication between client and server, a container menu is used as the communication medium. It can be used for server management, container items interaction, crafting items.
 
 # Create a Menu Screen
-
+Container menu is required for the client/server model. However, the registration of menu types is slightly different from Forge.
 ## Register your MenuType
-See [ForgeDoc](https://mcforge.readthedocs.io/en/1.18.x/concepts/registries/)  
+Subscribe a RegisterEvent on your mod event bus.
 Example:
 ```
 @Mod.EventBusSubscriber(modid = "my_modid", bus = Mod.EventBusSubscriber.Bus.MOD)
 public class Registration {
     @SubscribeEvent
     public static void registerMenus(@Nonnull RegistryEvent.Register<MenuType<?>> event) {
-        event.getRegistry().register(IForgeMenuType.create(IContainerFactory).setRegistryName("my_menu"));
+        IContainerFactory factory = ...;
+        event.getRegistry().register(IForgeMenuType.create(factory).setRegistryName("my_menu"));
     }
 }
 ```
 Reference to the registry entry:
 ```
-@ObjectHolder("my_modid:my_menu")
-public static MenuType<?> MY_MENU;
+public static final RegistryObject<MenuType<?>> MY_MENU = RegistryObject.of(new ResourceLocation("my_modid", "my_menu"), ForgeRegistries.CONTAINERS);
 ```
 
-## Open the Menu
-Server side:  
-Replace your `NetworkHooks.openGui` with `MuiForgeApi.openMenu`
+## Open your Menu
+Server side (initiator):  
+Replace your `NetworkHooks.openGui` with `MuiForgeApi.openMenu`. See javadoc for details.
 
 Client side:  
-Subscribe `OpenMenuEvent` on your mod event bus
+Do not use `MenuScreens.register`, and subscribe `OpenMenuEvent` on your mod event bus. See javadoc for details.
 
-See javadoc for details
+Example:
+```
+@Mod.EventBusSubscriber(value = Dist.CLIENT, modid = "my_modid", bus = Mod.EventBusSubscriber.Bus.MOD)
+public class Registration {
+    @OnlyIn(Dist.CLIENT)
+    @SubscribeEvent
+    static void onMenuOpen(@Nonnull OpenMenuEvent event) {
+        if (event.getMenu().getType() == MyRegistry.MY_MENU) {
+            event.set(new MyFragment());
+        }
+    }
+}
+```
+
+## Main Fragment
