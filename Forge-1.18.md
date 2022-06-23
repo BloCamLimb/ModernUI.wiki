@@ -45,7 +45,7 @@ public class MyRegistry {
 
 ## Open your Menu
 Server side (initiator):  
-Replace your `NetworkHooks.openGui` with `MuiForgeApi.openMenu`. See javadoc for details.
+Replace your `NetworkHooks.openGui` with `MuiForgeApi.openMenu`. See [javadoc](https://github.com/BloCamLimb/ModernUI/blob/1.18/forge/src/main/java/icyllis/modernui/forge/MuiForgeApi.java) for details.
 This opens a Menu on server side.
 
 Example:
@@ -63,7 +63,7 @@ public class MyBlock extends Block {
 ```
 
 Client side:  
-Do not use `MenuScreens.register`, and subscribe `OpenMenuEvent` on your mod event bus. See javadoc for details.
+Do not use `MenuScreens.register`, and subscribe `OpenMenuEvent` on your mod event bus. See [javadoc](https://github.com/BloCamLimb/ModernUI/blob/1.18/forge/src/main/java/icyllis/modernui/forge/OpenMenuEvent.java) for details.
 This opens a Menu on client side, and a Fragment as your UI lifecycle owner.
 
 Example:
@@ -81,7 +81,7 @@ public class Registration {
 ```
 
 ## Main Fragment
-See Android developer guide and Modern UI javadoc for details.
+See Android developer guide and [javadoc](https://github.com/BloCamLimb/ModernUI/blob/1.18/core/src/main/java/icyllis/modernui/fragment/Fragment.java) for details.
 
 Example:
 ```
@@ -112,3 +112,7 @@ Example:
     }
 ```
 Example: https://github.com/SonarSonic/Flux-Networks/blob/1.18/src/main/java/sonar/fluxnetworks/client/mui/FluxDeviceUI.java
+
+## Networking
+Modern UI provides a faster network handler than Forge, used for communication between client and server.
+An example can be found `icyllis.modernui.forge.Registration.setupCommon`. Read [javadoc](https://github.com/BloCamLimb/ModernUI/blob/1.18/forge/src/main/java/icyllis/modernui/forge/NetworkHandler.java) for details.
