@@ -90,3 +90,4 @@ Example:
         return base;
     }
 ```
+Example: https://github.com/SonarSonic/Flux-Networks/blob/1.18/src/main/java/sonar/fluxnetworks/client/mui/FluxDeviceUI.java
