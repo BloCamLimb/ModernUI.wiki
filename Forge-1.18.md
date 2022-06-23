@@ -60,3 +60,33 @@ public class Registration {
 ```
 
 ## Main Fragment
+See javadoc for details.
+
+Example:
+```
+    @Nullable
+    @Override
+    public View onCreateView(@Nullable ViewGroup container, @Nullable DataSet savedInstanceState) {
+        var base = new ScrollView();
+        {
+            var content = new TestLinearLayout();
+            var params = new FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
+            base.addView(content, params);
+        }
+        base.setBackground(new Drawable() {
+            @Override
+            public void draw(@Nonnull Canvas canvas) {
+                Paint paint = Paint.get();
+                Rect b = getBounds();
+                paint.setRGBA(8, 8, 8, 80);
+                canvas.drawRoundRect(b.left, b.top, b.right, b.bottom, 8, paint);
+            }
+        });
+        {
+            var params = new FrameLayout.LayoutParams(dp(480), dp(360));
+            params.gravity = Gravity.CENTER;
+            base.setLayoutParams(params);
+        }
+        return base;
+    }
+```
