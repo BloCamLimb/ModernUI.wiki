@@ -1,5 +1,12 @@
 The Minecraft Forge extension is released simultaneously with Modern UI core. The extension adds the compatibility layer and the extension layer to coordinate Modern UI with Minecraft. This chapter introduces ways to use the extended API for Minecraft mod development.
 
+# Threading
+You need to know three important threads, which are different threads in Minecraft extension.
+# Main Thread
+Main thread, also the JVM main thread, is the thread calls main function. The thread is used for handling events from the operating system. For example, mouse events, window resizing events, clipboard accessing. This thread contains an event loop that can poll the operating system events and is used as the main event loop of the application. It's provided by GLFW and cannot be shared with AWT, etc.
+# Render Thread
+Because Minecraft uses OpenGL, usually only one thread can make the final API calls. Most of the functions of the underlying 3D graphics API will be called on this thread in a specific order. Render thread, which has the 3D graphics context shared between windows. In Minecraft, render thread is the same thread as main thread. Modern UI also uses this thread for final rendering.
+
 # Interaction Models
 Interaction models can be broadly divided into two categories, local and client/server.
 ## Local
