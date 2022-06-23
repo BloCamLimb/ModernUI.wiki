@@ -28,14 +28,19 @@ Example:
 public class Registration {
     @SubscribeEvent
     public static void registerMenus(@Nonnull RegistryEvent.Register<MenuType<?>> event) {
-        IContainerFactory factory = ...;
+        IContainerFactory factory = (containerId, inventory, extraData) -> {
+            return new MyMenu(containerId, ...);
+        };
         event.getRegistry().register(IForgeMenuType.create(factory).setRegistryName("my_menu"));
     }
 }
 ```
 Reference to the registry entry:
 ```
-public static final RegistryObject<MenuType<?>> MY_MENU = RegistryObject.of(new ResourceLocation("my_modid", "my_menu"), ForgeRegistries.CONTAINERS);
+public class MyRegistry {
+    public static final RegistryObject<MenuType<?>> MY_MENU =
+        RegistryObject.of(new ResourceLocation("my_modid", "my_menu"), ForgeRegistries.CONTAINERS);
+}
 ```
 
 ## Open your Menu
@@ -52,7 +57,7 @@ public class Registration {
     @OnlyIn(Dist.CLIENT)
     @SubscribeEvent
     static void onMenuOpen(@Nonnull OpenMenuEvent event) {
-        if (event.getMenu().getType() == MyRegistry.MY_MENU) {
+        if (event.getMenu().getType() == MyRegistry.MY_MENU.get()) {
             event.set(new MyFragment());
         }
     }
